@@ -1,0 +1,1571 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linha do Tempo: História do Hardware</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+        --senai-red: #c8102e;
+        --active-theme-rgb: 200, 16, 46; /* Inicialmente Vermelho SENAI */
+        --black: #111111;
+        --dark-gray: #262626;
+        --mid-gray: #707070;
+        --light-gray: #d9d9d9;
+        --white: #ffffff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: rgb(var(--active-theme-rgb));
+        background-image: linear-gradient(160deg, rgba(15, 15, 15, 0.9) 0%, rgba(31, 31, 31, 0.9) 45%, rgba(43, 43, 43, 0.9) 100%);
+        background-attachment: fixed;
+        color: var(--white);
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition: background-color 1.2s ease;
+    }
+
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 3px solid var(--senai-red);
+    }
+
+    .hero-bg-parallax {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        will-change: transform;
+    }
+
+    .hero-bg-pattern {
+        position: absolute;
+        inset: -20%;
+        background:
+            linear-gradient(120deg, rgba(var(--active-theme-rgb), 0.2) 0%, rgba(17, 17, 17, 0) 40%),
+            repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 12px);
+        animation: backgroundMove 18s linear infinite;
+    }
+
+    @keyframes backgroundMove {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(-80px, -80px); }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    h1 {
+        font-size: clamp(2.4rem, 7vw, 4.8rem);
+        font-weight: 800;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0;
+        line-height: 1.1;
+        position: relative;
+        min-height: 1.2em;
+    }
+
+    /* Glitch Effect */
+    .glitch-active::before,
+    .glitch-active::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        opacity: 1;
+        pointer-events: none;
+    }
+
+    .glitch-active::before {
+        left: 2px;
+        text-shadow: -2px 0 #00ffff;
+        animation: glitch-1 2s infinite linear alternate-reverse;
+    }
+
+    .glitch-active::after {
+        left: -2px;
+        text-shadow: -2px 0 #ff00ff;
+        animation: glitch-2 3s infinite linear alternate-reverse;
+    }
+
+    .senai-logo {
+        max-width: 240px;
+        height: auto;
+        margin-bottom: 0;
+        animation: fadeIn 1.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .senai-unit {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--light-gray);
+        margin-top: -1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        font-size: clamp(1rem, 2.6vw, 1.4rem);
+        color: var(--light-gray);
+        font-weight: 500;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 36px;
+        animation: bounce 2s infinite;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-14px); }
+        60% { transform: translateY(-7px); }
+    }
+
+    .timeline-container {
+        padding: 96px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .timeline-line {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, transparent 0%, var(--senai-red) 15%, var(--senai-red) 85%, transparent 100%);
+        transform: translateX(-50%);
+    }
+
+    .era {
+        margin-bottom: 100px;
+        position: relative;
+    }
+
+    .era-header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+    }
+
+    .era-year {
+        font-size: 3.8rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.08);
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: -20px;
+        z-index: 0;
+    }
+
+    .era-title {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--white);
+        position: relative;
+        z-index: 1;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        display: inline-block;
+        padding: 12px 28px;
+        background: rgba(17, 17, 17, 0.9);
+        border: 2px solid var(--senai-red);
+    }
+
+    .event {
+        display: flex;
+        margin-bottom: 80px;
+        position: relative;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .event.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .event:nth-child(odd) {
+        flex-direction: row-reverse;
+    }
+
+    .event-content {
+        width: 45%;
+        padding: 30px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(235, 235, 235, 0.96));
+        color: var(--black);
+        border: 1px solid #cfcfcf;
+        border-left: 5px solid var(--senai-red);
+        border-radius: 14px;
+        position: relative;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .event-content:hover {
+        transform: translateY(-4px);
+        border-color: var(--senai-red);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .event-image {
+        width: 100%;
+        height: 260px; /* Mais alto, estilo retrato (Pinterest) */
+        object-fit: cover;
+        border-radius: 16px; /* Bordas mais suaves */
+        margin-bottom: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        cursor: zoom-in;
+    }
+
+    .event-image:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(200, 16, 46, 0.25); /* Glow suave ao passar o mouse */
+    }
+
+    .event:nth-child(odd) .event-content {
+        margin-left: auto;
+    }
+
+    .event-dot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 22px;
+        height: 22px;
+        background: var(--white);
+        border: 4px solid var(--senai-red);
+        border-radius: 50%;
+        z-index: 10;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .event-dot:hover {
+        transform: translate(-50%, -50%) scale(1.35);
+        background: var(--senai-red);
+    }
+
+    .event-date {
+        font-size: 1rem;
+        color: var(--senai-red);
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .event-date::before {
+        content: '';
+        width: 9px;
+        height: 9px;
+        background: var(--senai-red);
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .event-title {
+        font-size: 1.4rem;
+        color: var(--black);
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .event-description {
+        color: #404040;
+        line-height: 1.65;
+        font-size: 1.02rem;
+        font-weight: 500;
+    }
+
+    .event-icon {
+        font-size: 2.3rem;
+        margin-bottom: 14px;
+        display: block;
+    }
+
+    .highlight {
+        color: var(--senai-red);
+        font-weight: 700;
+    }
+
+    .connector {
+        position: absolute;
+        top: 50%;
+        width: 5%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--senai-red));
+    }
+
+    .event:nth-child(odd) .connector {
+        right: 45%;
+        background: linear-gradient(90deg, var(--senai-red), transparent);
+    }
+
+    .event:nth-child(even) .connector {
+        left: 45%;
+    }
+
+    @media (max-width: 768px) {
+        .timeline-line {
+            left: 30px;
+        }
+
+        .event {
+            flex-direction: column !important;
+            padding-left: 60px;
+        }
+
+        .event-content {
+            width: 100%;
+        }
+
+        .event-dot {
+            left: 30px;
+        }
+
+        .connector {
+            display: none;
+        }
+
+        .era-year {
+            font-size: 2.8rem;
+        }
+
+        .era-title {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+    }
+
+    .floating-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        animation: float 10s infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    }
+
+    .footer {
+        text-align: center;
+        padding: 60px 20px;
+        background: #050505; /* Fundo mais escuro para destaque */
+        border-top: 4px solid var(--senai-red); /* Borda mais espessa */
+    }
+
+    .footer-text {
+        color: #bdbdbd;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    /* Navegação por Abas */
+    .era-navigation {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 50px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .era-btn {
+        padding: 10px 20px;
+        background: rgba(38, 38, 38, 0.8);
+        border: 1px solid var(--mid-gray);
+        color: var(--light-gray);
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+
+    .era-btn:hover, .era-btn.active {
+        background: var(--senai-red);
+        border-color: var(--senai-red);
+        color: var(--white);
+        box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
+    }
+
+    .era {
+        display: none;
+        animation: fadeEffect 0.6s;
+    }
+
+    .era.active {
+        display: block;
+    }
+
+    @keyframes fadeEffect {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Navegação do Rodapé */
+    .footer-nav {
+        margin-bottom: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-link {
+        background: none;
+        border: none;
+        color: var(--mid-gray);
+        cursor: pointer;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+        padding: 5px;
+    }
+
+    .footer-logo {
+        max-width: 160px;
+        height: auto;
+        margin-bottom: 30px;
+    }
+
+    .footer-link:hover {
+        color: var(--senai-red);
+    }
+
+    /* Cursor piscando para o efeito de digitação */
+    .typing-cursor::after {
+        content: '|';
+        animation: blinkCursor 0.8s infinite;
+        color: var(--senai-red);
+        margin-left: 4px;
+    }
+
+    @keyframes blinkCursor {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    /* Gráfico de Comparação */
+    .comparison-section {
+        max-width: 800px;
+        margin: 0 auto 80px;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        border: 1px solid var(--dark-gray);
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+        display: none; /* Começa oculto */
+    }
+
+    .comparison-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .comparison-section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: var(--white);
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .chart-description {
+        text-align: center;
+        color: var(--light-gray);
+        margin-bottom: 30px;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .chart-row {
+        margin-bottom: 25px;
+    }
+
+    .chart-label {
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--light-gray);
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+    }
+
+    .chart-bar-bg {
+        height: 24px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .chart-bar {
+        height: 100%;
+        border-radius: 12px;
+        width: 0;
+        transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chart-bar.eniac {
+        background: var(--mid-gray);
+        width: 2px;
+    }
+
+    .chart-bar.modern {
+        background: linear-gradient(90deg, var(--senai-red), #ff4d6d);
+    }
+
+    .chart-value {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--white);
+        text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+
+    .comparison-note {
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--mid-gray);
+        margin-top: 20px;
+        font-style: italic;
+    }
+
+    /* Estilos do Lightbox */
+    .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        padding-top: 60px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(5px);
+    }
+
+    .lightbox-content {
+        margin: auto;
+        display: block;
+        width: 80%;
+        max-width: 1000px;
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        animation: zoomIn 0.4s;
+    }
+
+    .lightbox-caption {
+        margin: auto;
+        display: block;
+        width: 80%;
+        max-width: 700px;
+        text-align: center;
+        color: #ccc;
+        padding: 20px 0;
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-close:focus {
+        color: var(--senai-red);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    @keyframes zoomIn {
+        from {transform:scale(0.8); opacity: 0;}
+        to {transform:scale(1); opacity: 1;}
+    }
+
+    /* Sidebar de Navegação Fixa */
+    .sidebar-nav {
+        position: fixed;
+        right: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .sidebar-nav::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        right: 5px;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+    }
+
+    .sidebar-item {
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .sidebar-dot {
+        width: 12px;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .sidebar-item:hover .sidebar-dot {
+        background: rgb(var(--active-theme-rgb));
+        transform: scale(1.2);
+    }
+
+    .sidebar-item.active .sidebar-dot {
+        background: rgb(var(--active-theme-rgb));
+        transform: scale(1.3);
+        animation: pulseDot 2s infinite;
+    }
+
+    .sidebar-item.visited .sidebar-dot {
+        background: var(--white);
+        border: 2px solid rgb(var(--active-theme-rgb));
+    }
+
+    .sidebar-label {
+        margin-right: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--white);
+        opacity: 0;
+        transform: translateX(10px);
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+    }
+
+    .sidebar-item:hover .sidebar-label,
+    .sidebar-item.active .sidebar-label {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .sidebar-item.active .sidebar-label {
+        color: rgb(var(--active-theme-rgb));
+    }
+
+    @media (max-width: 1100px) {
+        .sidebar-nav {
+            display: none;
+        }
+    }
+
+    /* Tooltip da Sidebar */
+    .sidebar-item::before {
+        content: attr(data-description);
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        transform: translateY(-50%) translateX(10px);
+        background: rgba(10, 10, 10, 0.9);
+        color: var(--light-gray);
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        margin-right: 10px;
+        border: 1px solid var(--dark-gray);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .sidebar-item:hover::before {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+
+    @keyframes pulseDot {
+        0% {
+            box-shadow: 0 0 0 0 rgba(var(--active-theme-rgb), 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba(var(--active-theme-rgb), 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(var(--active-theme-rgb), 0);
+        }
+    }
+
+    @keyframes glitch-1 {
+        0% { clip-path: inset(20% 0 80% 0); }
+        20% { clip-path: inset(60% 0 10% 0); }
+        40% { clip-path: inset(40% 0 50% 0); }
+        60% { clip-path: inset(80% 0 5% 0); }
+        80% { clip-path: inset(10% 0 70% 0); }
+        100% { clip-path: inset(30% 0 20% 0); }
+    }
+
+    @keyframes glitch-2 {
+        0% { clip-path: inset(10% 0 60% 0); }
+        20% { clip-path: inset(30% 0 20% 0); }
+        40% { clip-path: inset(70% 0 10% 0); }
+        60% { clip-path: inset(20% 0 50% 0); }
+        80% { clip-path: inset(60% 0 30% 0); }
+        100% { clip-path: inset(5% 0 80% 0); }
+    }
+</style>
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+    
+    <section class="hero">
+        <div class="hero-bg-parallax">
+            <div class="hero-bg-pattern"></div>
+        </div>
+        <div class="hero-content">
+            <img src="img/senai-logo.png" alt="Logo SENAI" class="senai-logo">
+            <p class="senai-unit">SENAI "Antonio Devisate" - São José do Rio Preto</p>
+            <h1>História do Hardware</h1>
+            <p class="subtitle">Da Mecânica aos Processadores</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-nav">
+        <div class="sidebar-item active visited" data-target="era-mecanica" data-description="1600-1800: Engrenagens">
+            <span class="sidebar-label">Mecânica</span>
+            <div class="sidebar-dot"></div>
+        </div>
+        <div class="sidebar-item" data-target="era-analitica" data-description="1830-1900: Programação">
+            <span class="sidebar-label">Analítica</span>
+            <div class="sidebar-dot"></div>
+        </div>
+        <div class="sidebar-item" data-target="era-eletronica" data-description="1940-1950: Válvulas">
+            <span class="sidebar-label">Eletrônica</span>
+            <div class="sidebar-dot"></div>
+        </div>
+        <div class="sidebar-item" data-target="era-transistores" data-description="1950-1970: Chips">
+            <span class="sidebar-label">Transistores</span>
+            <div class="sidebar-dot"></div>
+        </div>
+        <div class="sidebar-item" data-target="era-micro" data-description="1970-2000: PCs">
+            <span class="sidebar-label">Microprocessadores</span>
+            <div class="sidebar-dot"></div>
+        </div>
+        <div class="sidebar-item" data-target="era-moderna" data-description="2000+: IA & Cloud">
+            <span class="sidebar-label">Moderna</span>
+            <div class="sidebar-dot"></div>
+        </div>
+    </div>
+
+    <div class="timeline-container">
+        <div class="era-navigation">
+            <button class="era-btn active" data-target="era-mecanica">Mecânica</button>
+            <button class="era-btn" data-target="era-analitica">Máquinas Analíticas</button>
+            <button class="era-btn" data-target="era-eletronica">Eletrônica</button>
+            <button class="era-btn" data-target="era-transistores">Transistores</button>
+            <button class="era-btn" data-target="era-micro">Microprocessadores</button>
+            <button class="era-btn" data-target="era-moderna">Era Moderna</button>
+        </div>
+
+        <div class="timeline-line"></div>
+        
+        <!-- Era Mecânica -->
+        <div class="era active" id="era-mecanica" data-theme-rgb="205, 133, 63">
+            <div class="era-header">
+                <div class="era-year">1600</div>
+                <h2 class="era-title">Era Mecânica</h2>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/schickard.jpg" alt="Relógio Calculador" class="event-image">
+                    <span class="event-icon">⚙️</span>
+                    <div class="event-date">1623</div>
+                    <h3 class="event-title">Relógio Calculador de Schickard</h3>
+                    <p class="event-description">
+                        Wilhelm Schickard cria a <span class="highlight">primeira calculadora mecânica</span> da história. Utilizava engrenagens e rodas dentadas para realizar operações matemáticas com números de até seis dígitos.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/pascalina.jpg" alt="Pascalina" class="event-image">
+                    <span class="event-icon">🧮</span>
+                    <div class="event-date">1642</div>
+                    <h3 class="event-title">Pascalina</h3>
+                    <p class="event-description">
+                        Blaise Pascal inventa a <span class="highlight">primeira calculadora mecânica funcional</span>. Capaz de somar e subtrair usando engrenagens, teve sucesso comercial e influenciou gerações futuras de dispositivos.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/leibniz.jpg" alt="Calculadora de Leibniz" class="event-image">
+                    <span class="event-icon">🔢</span>
+                    <div class="event-date">1673</div>
+                    <h3 class="event-title">Calculadora de Leibniz</h3>
+                    <p class="event-description">
+                        Gottfried Wilhelm Leibniz cria calculadora capaz de <span class="highlight">multiplicar e dividir</span> usando o inovador sistema de cilindros dentados (roda de passos), representando um avanço significativo sobre a Pascalina.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/jacquard.jpg" alt="Cartões Perfurados Jacquard" class="event-image">
+                    <span class="event-icon">🎴</span>
+                    <div class="event-date">1801</div>
+                    <h3 class="event-title">Tear de Jacquard</h3>
+                    <p class="event-description">
+                        Joseph Marie Jacquard revoluciona a indústria têxtil com <span class="highlight">cartões perfurados</span> para controlar padrões. Introduziu o conceito de representação binária e programação mecânica.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+        </div>
+
+        <!-- Era dos Engrenagens -->
+        <div class="era" id="era-analitica" data-theme-rgb="218, 165, 32">
+            <div class="era-header">
+                <div class="era-year">1830</div>
+                <h2 class="era-title">Era das Máquinas Analíticas</h2>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/babbage.jpg" alt="Máquina Analítica" class="event-image">
+                    <span class="event-icon">🧠</span>
+                    <div class="event-date">1834</div>
+                    <h3 class="event-title">Máquina Analítica de Babbage</h3>
+                    <p class="event-description">
+                        Charles Babbage projeta a primeira máquina capaz de <span class="highlight">armazenar informações</span> e ser programada. Considerada o ancestral conceitual dos computadores modernos.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/ada.jpg" alt="Ada Lovelace" class="event-image">
+                    <span class="event-icon">👩‍💻</span>
+                    <div class="event-date">1843</div>
+                    <h3 class="event-title">Ada Lovelace - Primeira Programadora</h3>
+                    <p class="event-description">
+                        Ada Lovelace escreve o primeiro algoritmo destinado à Máquina Analítica, tornando-se a <span class="highlight">primeira programadora da história</span>. Previu que máquinas poderiam criar música e arte.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/hollerith.jpg" alt="Máquina de Hollerith" class="event-image">
+                    <span class="event-icon">📊</span>
+                    <div class="event-date">1890</div>
+                    <h3 class="event-title">Máquina de Tabulação de Hollerith</h3>
+                    <p class="event-description">
+                        Herman Hollerith inventa a máquina de processamento de dados com cartões perfurados para o <span class="highlight">Censo dos EUA</span>. Reduziu o tempo de análise de anos para meses. Fundou a empresa que se tornaria a IBM.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+        </div>
+
+        <!-- Era Eletrônica -->
+        <div class="era" id="era-eletronica" data-theme-rgb="30, 144, 255">
+            <div class="era-header">
+                <div class="era-year">1940</div>
+                <h2 class="era-title">Era Eletrônica - 1ª Geração</h2>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/z3.jpg" alt="Z3 Computer" class="event-image">
+                    <span class="event-icon">🔌</span>
+                    <div class="event-date">1941</div>
+                    <h3 class="event-title">Z3 de Konrad Zuse</h3>
+                    <p class="event-description">
+                        Primeiro computador eletromecânico totalmente funcional e <span class="highlight">programável do mundo</span>. Usava relés e foi o primeiro a implementar a arquitetura binária.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/mark1.jpg" alt="Harvard Mark I" class="event-image">
+                    <span class="event-icon">🖥️</span>
+                    <div class="event-date">1944</div>
+                    <h3 class="event-title">Harvard Mark I</h3>
+                    <p class="event-description">
+                        Primeiro computador <span class="highlight">eletromecânico americano</span> capaz de cálculos complexos. Media 15m x 2,5m e demorava 11 segundos para executar uma multiplicação.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/eniac.jpg" alt="ENIAC" class="event-image">
+                    <span class="event-icon">⚡</span>
+                    <div class="event-date">1946</div>
+                    <h3 class="event-title">ENIAC</h3>
+                    <p class="event-description">
+                        <span class="highlight">Primeiro computador eletrônico digital</span> automático. Pesava 30 toneladas, usava 18.000 válvulas e realizava 4.500 cálculos por segundo. Revolucionou a computação científica.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/transistor.jpg" alt="Primeiro Transistor" class="event-image">
+                    <span class="event-icon">💎</span>
+                    <div class="event-date">1947</div>
+                    <h3 class="event-title">Invenção do Transistor</h3>
+                    <p class="event-description">
+                        Shockley, Brattain e Bardeen inventam o <span class="highlight">transistor de contato</span> na Bell Labs. Dispositivo semicondutor que substituiria as válvulas, permitindo computadores menores, mais rápidos e eficientes.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+        </div>
+
+        <!-- Era dos Transistores -->
+        <div class="era" id="era-transistores" data-theme-rgb="65, 105, 225">
+            <div class="era-header">
+                <div class="era-year">1950</div>
+                <h2 class="era-title">Era dos Transistores - 2ª Geração</h2>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/chip.jpg" alt="Primeiro Circuito Integrado" class="event-image">
+                    <span class="event-icon">🧩</span>
+                    <div class="event-date">1958</div>
+                    <h3 class="event-title">Circuito Integrado</h3>
+                    <p class="event-description">
+                        Jack Kilby e Robert Noyce inventam o <span class="highlight">circuito integrado (chip)</span>. Múltiplos transistores em um único cristal de silício, permitindo a miniaturização revolucionária dos equipamentos.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/moore.jpg" alt="Wafers de Silício" class="event-image">
+                    <span class="event-icon">📈</span>
+                    <div class="event-date">1965</div>
+                    <h3 class="event-title">Lei de Moore</h3>
+                    <p class="event-description">
+                        Gordon Moore prevê que o número de transistores em um chip <span class="highlight">dobraria a cada dois anos</span>. Essa observação tornou-se a lei que guiou a evolução da indústria de semicondutores por décadas.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/arpanet.jpg" alt="Mapa ARPANET" class="event-image">
+                    <span class="event-icon">🌐</span>
+                    <div class="event-date">1969</div>
+                    <h3 class="event-title">ARPANET</h3>
+                    <p class="event-description">
+                        Criação da rede de computadores do Departamento de Defesa dos EUA, <span class="highlight">precursora da Internet</span>. Interligava universidades e centros de pesquisa.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+        </div>
+
+        <!-- Era dos Microprocessadores -->
+        <div class="era" id="era-micro" data-theme-rgb="46, 204, 113">
+            <div class="era-header">
+                <div class="era-year">1970</div>
+                <h2 class="era-title">Era dos Microprocessadores - 3ª/4ª Geração</h2>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/4004.jpg" alt="Intel 4004" class="event-image">
+                    <span class="event-icon">🧠</span>
+                    <div class="event-date">1971</div>
+                    <h3 class="event-title">Intel 4004</h3>
+                    <p class="event-description">
+                        <span class="highlight">Primeiro microprocessador comercial</span> do mundo. CPU completa em um único chip de 4 bits, com 2.300 transistores. Revolucionou a indústria ao integrar todo o processador em um chip.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/apple1.jpg" alt="Apple I" class="event-image">
+                    <span class="event-icon">💻</span>
+                    <div class="event-date">1976</div>
+                    <h3 class="event-title">Apple I</h3>
+                    <p class="event-description">
+                        Steve Wozniak e Steve Jobs lançam o <span class="highlight">Apple I</span>, um dos primeiros computadores pessoais com sucesso comercial. Placa única vendida como kit para entusiastas.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/ibmpc.jpg" alt="IBM PC 5150" class="event-image">
+                    <span class="event-icon">🏢</span>
+                    <div class="event-date">1981</div>
+                    <h3 class="event-title">IBM PC</h3>
+                    <p class="event-description">
+                        IBM lança o <span class="highlight">Personal Computer (PC)</span>, estabelecendo o padrão arquitetônico que dominaria o mercado por décadas. Usava o processador Intel 8088 e MS-DOS.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/osborne1.jpg" alt="Osborne 1" class="event-image">
+                    <span class="event-icon">💼</span>
+                    <div class="event-date">1981</div>
+                    <h3 class="event-title">Osborne 1 - O Primeiro Laptop</h3>
+                    <p class="event-description">
+                        Lançado por Adam Osborne, foi o <span class="highlight">primeiro computador portátil</span> comercialmente bem-sucedido. Pesava 11kg, tinha uma tela de 5 polegadas e custava US$ 1.795.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/macintosh.jpg" alt="Macintosh" class="event-image">
+                    <span class="event-icon">�️</span>
+                    <div class="event-date">1984</div>
+                    <h3 class="event-title">Apple Macintosh</h3>
+                    <p class="event-description">
+                        Apple revoluciona com o <span class="highlight">primeiro computador popular com interface gráfica e mouse</span>. Tornou a computação acessível para não-técnicos com sua abordagem visual.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/pentium.jpg" alt="Intel Pentium" class="event-image">
+                    <span class="event-icon">⚡</span>
+                    <div class="event-date">1993</div>
+                    <h3 class="event-title">Intel Pentium</h3>
+                    <p class="event-description">
+                        Lançamento do processador Pentium, marcando a era dos <span class="highlight">processadores superscalar</span> de alta performance para computadores pessoais, com arquitetura de 32 bits avançada.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/geforce.jpg" alt="NVIDIA GeForce 256" class="event-image">
+                    <span class="event-icon">🎮</span>
+                    <div class="event-date">1999</div>
+                    <h3 class="event-title">NVIDIA GeForce 256 (GPU)</h3>
+                    <p class="event-description">
+                        A NVIDIA lança a <span class="highlight">primeira GPU do mundo</span>. Além de revolucionar os jogos 3D, a arquitetura de processamento paralelo se tornaria, anos depois, a base para o treinamento de Inteligência Artificial.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+        </div>
+
+        <!-- Era Moderna -->
+        <div class="era" id="era-moderna" data-theme-rgb="155, 89, 182">
+            <div class="era-header">
+                <div class="era-year">2000</div>
+                <h2 class="era-title">Era Moderna e Futuro</h2>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/ssd.jpg" alt="SSD M.2" class="event-image">
+                    <span class="event-icon">💾</span>
+                    <div class="event-date">2000s</div>
+                    <h3 class="event-title">SSDs e Armazenamento de Estado Sólido</h3>
+                    <p class="event-description">
+                        Transição dos discos rígidos mecânicos para <span class="highlight">SSD (Solid State Drives)</span>. Acesso instantâneo aos dados, maior velocidade, confiabilidade e eficiência energética.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/iphone.jpg" alt="iPhone Original" class="event-image">
+                    <span class="event-icon">📱</span>
+                    <div class="event-date">2007</div>
+                    <h3 class="event-title">iPhone e Era Mobile</h3>
+                    <p class="event-description">
+                        Apple lança o iPhone, iniciando a era dos <span class="highlight">computadores de bolso</span>. Processadores ARM de alta eficiência energética e arquitetura System-on-Chip (SoC) dominam o mercado mobile.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/marenostrum.jpg" alt="Supercomputador MareNostrum" class="event-image">
+                    <span class="event-icon">☁️</span>
+                    <div class="event-date">2010s</div>
+                    <h3 class="event-title">Computação em Nuvem e Data Centers</h3>
+                    <p class="event-description">
+                        Processadores de múltiplos núcleos, GPUs massivamente paralelas e <span class="highlight">data centers escaláveis</span> transformam a computação. Hardware especializado para IA e machine learning.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+            
+            <div class="event">
+                <div class="event-content">
+                    <img src="img/quantum.jpg" alt="Processador Quântico" class="event-image">
+                    <span class="event-icon">🤖</span>
+                    <div class="event-date">2020s</div>
+                    <h3 class="event-title">IA e Computação Quântica</h3>
+                    <p class="event-description">
+                        Processadores neurais (NPUs) para <span class="highlight">Inteligência Artificial</span> em dispositivos locais e avanços iniciais na computação quântica, prometendo revolucionar o processamento de dados complexos.
+                    </p>
+                </div>
+                <div class="event-dot"></div>
+                <div class="connector"></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="comparison-section">
+        <h2>Poder de Processamento</h2>
+        <p class="chart-description">
+            Comparação da capacidade de cálculos por segundo (FLOPS) entre o primeiro computador digital e um dispositivo de bolso atual.
+        </p>
+        
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ENIAC (1946)</span>
+                <span>30 Toneladas</span>
+            </div>
+            <div class="chart-bar-bg">
+                <div class="chart-bar eniac"></div>
+                <span class="chart-value">5.000 Ops/s</span>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>Smartphone Moderno</span>
+                <span>~200 Gramas</span>
+            </div>
+            <div class="chart-bar-bg">
+                <div class="chart-bar modern" data-width="100%"></div>
+                <span class="chart-value counter">0 Ops/s</span>
+            </div>
+        </div>
+
+        <p class="comparison-note">
+            *Escala visual adaptada. A diferença real é de bilhões de vezes.
+        </p>
+    </section>
+
+    <footer class="footer">
+        <img src="img/senai-logo.png" alt="Logo SENAI" class="footer-logo">
+        <div class="footer-nav">
+            <div class="footer-links">
+                <button class="footer-link" data-target="era-mecanica">Mecânica</button>
+                <button class="footer-link" data-target="era-analitica">Analítica</button>
+                <button class="footer-link" data-target="era-eletronica">Eletrônica</button>
+                <button class="footer-link" data-target="era-transistores">Transistores</button>
+                <button class="footer-link" data-target="era-micro">Microprocessadores</button>
+                <button class="footer-link" data-target="era-moderna">Moderna</button>
+            </div>
+        </div>
+        <p class="footer-text">
+            Conteúdo desenvolvido para o CURSO TÉCNICO DE DESENVOLVIMENTO DE SISTEMAS - SENAI SP<br>
+            por PROF. DANIEL MEIRELES DO REGO &copy; <span id="current-year"></span>
+        </p>
+    </footer>
+
+    <!-- Estrutura do Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <script>
+        // AnimaÃ§Ã£o de entrada dos eventos
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.event').forEach(event => {
+            observer.observe(event);
+        });
+
+        // Criar partÃ­culas flutuantes
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Lógica de navegação por abas
+        const eraBtns = document.querySelectorAll('.era-btn');
+        const eras = document.querySelectorAll('.era');
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        
+        // Sistema de rastreamento de progresso
+        const visitedEras = new Set(['era-mecanica']); // A primeira já começa visitada
+        const totalEras = eraBtns.length;
+
+        eraBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class
+                eraBtns.forEach(b => b.classList.remove('active'));
+                eras.forEach(e => e.classList.remove('active'));
+                sidebarItems.forEach(s => s.classList.remove('active'));
+
+                // Add active class
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+                document.querySelector(`.sidebar-item[data-target="${targetId}"]`).classList.add('active');
+
+                // Atualizar cor do tema baseado na era
+                const activeEra = document.getElementById(targetId);
+                const themeRgb = activeEra.getAttribute('data-theme-rgb');
+                if (themeRgb) {
+                    document.documentElement.style.setProperty('--active-theme-rgb', themeRgb);
+                }
+
+                // Reset animations for new content
+                document.querySelectorAll('.event').forEach(el => {
+                    el.classList.remove('visible');
+                    observer.observe(el);
+                });
+
+                // Verificar progresso
+                visitedEras.add(targetId);
+                document.querySelector(`.sidebar-item[data-target="${targetId}"]`).classList.add('visited');
+                
+                if (visitedEras.size === totalEras) {
+                    const chartSection = document.querySelector('.comparison-section');
+                    chartSection.style.display = 'block';
+                }
+            });
+        });
+
+        // Inicializar cor da primeira era
+        const initialEra = document.querySelector('.era.active');
+        if (initialEra) {
+            const initialTheme = initialEra.getAttribute('data-theme-rgb');
+            if (initialTheme) document.documentElement.style.setProperty('--active-theme-rgb', initialTheme);
+        }
+
+        // Lógica para os itens da sidebar
+        sidebarItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetId = item.getAttribute('data-target');
+                document.querySelector(`.era-btn[data-target="${targetId}"]`).click();
+            });
+        });
+
+        // Lógica para os links do rodapé
+        document.querySelectorAll('.footer-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const targetId = link.getAttribute('data-target');
+                
+                // Encontra e clica no botão correspondente do topo para ativar a aba
+                const topBtn = document.querySelector(`.era-btn[data-target="${targetId}"]`);
+                if (topBtn) topBtn.click();
+
+                // Rola suavemente até o início da navegação
+                document.querySelector('.timeline-container').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Interatividade nos dots
+        document.querySelectorAll('.event-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                this.style.transform = 'translate(-50%, -50%) scale(2)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+
+        // Funcionalidade da seta de rolagem (Scroll Indicator)
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.timeline-container').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Efeito de digitação no título
+        const titleElement = document.querySelector('.hero-content h1');
+        const originalText = titleElement.textContent;
+        titleElement.setAttribute('data-text', originalText); // Para o efeito glitch
+        titleElement.textContent = '';
+        titleElement.classList.add('typing-cursor');
+
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < originalText.length) {
+                titleElement.textContent += originalText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            } else {
+                titleElement.classList.remove('typing-cursor');
+                titleElement.classList.add('glitch-active');
+            }
+        }
+
+        // Iniciar digitação após um breve delay para coordenar com a logo
+        setTimeout(typeWriter, 1000);
+
+        // Observer para o gráfico de comparação
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const modernBar = entry.target.querySelector('.chart-bar.modern');
+                    if (modernBar) {
+                        setTimeout(() => {
+                            modernBar.style.width = modernBar.getAttribute('data-width');
+                        }, 300);
+
+                        // Animação do Contador Numérico
+                        const counterElement = entry.target.querySelector('.counter');
+                        if (counterElement && !counterElement.classList.contains('counted')) {
+                            counterElement.classList.add('counted');
+                            let start = 0;
+                            const end = 15;
+                            const duration = 2000;
+                            const startTime = performance.now();
+
+                            function updateCounter(currentTime) {
+                                const elapsed = currentTime - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                
+                                // Easing function para suavizar o final
+                                const easeOut = 1 - Math.pow(1 - progress, 3);
+                                
+                                const currentVal = Math.floor(easeOut * end);
+                                counterElement.textContent = currentVal + " Trilhões Ops/s";
+
+                                if (progress < 1) {
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counterElement.textContent = "15 Trilhões Ops/s";
+                                }
+                            }
+                            
+                            requestAnimationFrame(updateCounter);
+                        }
+                    }
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const chartSection = document.querySelector('.comparison-section');
+        if (chartSection) {
+            chartObserver.observe(chartSection);
+        }
+
+        // Lógica do Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const captionText = document.getElementById('lightbox-caption');
+        const closeBtn = document.querySelector('.lightbox-close');
+
+        document.querySelectorAll('.event-image').forEach(img => {
+            img.addEventListener('click', function() {
+                lightbox.style.display = "block";
+                lightboxImg.src = this.src;
+                captionText.innerHTML = this.alt;
+                document.body.style.overflow = 'hidden'; // Impede rolagem do fundo
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.style.display = "none";
+            document.body.style.overflow = 'auto'; // Restaura rolagem
+        }
+
+        closeBtn.onclick = closeLightbox;
+
+        lightbox.onclick = function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        }
+
+        // Fechar com tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape" && lightbox.style.display === "block") {
+                closeLightbox();
+            }
+        });
+
+        // Ano atual no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Efeito Parallax no Background do Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg-parallax');
+            if (heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
